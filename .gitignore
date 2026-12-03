@@ -1,0 +1,23 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated user reports (keep example reports tracked)
+reports/*.html
+reports/*.json
+!reports/example_scan_report.html
+!reports/example_scan_report.json
+

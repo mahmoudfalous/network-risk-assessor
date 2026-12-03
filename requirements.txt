@@ -1,0 +1,4 @@
+# Minimal dependencies: the application uses Python's standard library (tkinter, subprocess, xml, json, ipaddress)
+# plus Nmap installed on the system. Pytest is used for running unit tests.
+pytest>=8.0.0
+

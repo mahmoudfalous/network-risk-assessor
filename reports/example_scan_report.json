@@ -1,0 +1,65 @@
+{
+  "application": "Mini Vulnerability Assessment Tool",
+  "target": "127.0.0.1",
+  "scan_metadata": {
+    "scan_time": "2026-12-03 15:30:00 UTC",
+    "status": "Completed",
+    "host_status": "up",
+    "nmap_version": "7.98",
+    "total_open_ports": 5
+  },
+  "risk_summary": {
+    "Critical": 0,
+    "High": 1,
+    "Medium": 2,
+    "Low": 1,
+    "Informational": 1
+  },
+  "findings": [
+    {
+      "port": 21,
+      "protocol": "tcp",
+      "service": "FTP",
+      "version": "vsftpd 3.0.5",
+      "risk_level": "High",
+      "reason": "Traditional FTP may transmit credentials without encryption.",
+      "recommendation": "Replace FTP with SFTP or FTPS and restrict unnecessary network access."
+    },
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "service": "HTTP",
+      "version": "Apache httpd 2.4.58",
+      "risk_level": "Medium",
+      "reason": "HTTP does not encrypt transmitted information.",
+      "recommendation": "Redirect HTTP traffic to HTTPS with a valid TLS certificate and HSTS enabled."
+    },
+    {
+      "port": 3306,
+      "protocol": "tcp",
+      "service": "MySQL",
+      "version": "MySQL 8.0.39",
+      "risk_level": "Medium",
+      "reason": "Database services should not normally be publicly accessible.",
+      "recommendation": "Bind MySQL to localhost or an internal subnet and restrict access with firewall rules."
+    },
+    {
+      "port": 22,
+      "protocol": "tcp",
+      "service": "SSH",
+      "version": "OpenSSH 9.6p1 Ubuntu 3ubuntu13",
+      "risk_level": "Low",
+      "reason": "Encrypted remote access, but configuration still requires review.",
+      "recommendation": "Disable root login, prefer SSH key authentication over passwords, and keep OpenSSH updated."
+    },
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "service": "http-proxy",
+      "version": "Unknown",
+      "risk_level": "Informational",
+      "reason": "Open port 8080/tcp (http-proxy) was detected. An open port alone is not proof of a vulnerability, but unnecessary services should be reviewed.",
+      "recommendation": "Verify whether this service is required. If unused, disable it or restrict access with a firewall."
+    }
+  ]
+}

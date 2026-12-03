@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Vulnerability Assessment Tool - Report (127.0.0.1)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1f2937;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 28px 32px;
+        }
+        header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 26px;
+            color: #111827;
+        }
+        .subtitle {
+            margin: 0;
+            color: #4b5563;
+            font-size: 14px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+            background: #f9fafb;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .meta-item span {
+            display: block;
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .meta-item strong {
+            font-size: 15px;
+            color: #111827;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .card {
+            border-radius: 8px;
+            padding: 14px;
+            color: #ffffff;
+            text-align: center;
+        }
+        .card .count {
+            font-size: 26px;
+            font-weight: 700;
+            display: block;
+        }
+        .card .label {
+            font-size: 13px;
+            opacity: 0.95;
+        }
+        h2 {
+            font-size: 19px;
+            margin: 24px 0 12px 0;
+            color: #111827;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .rec-card {
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid #616161;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+        .rec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .rec-card p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        .empty-row, .empty-note {
+            text-align: center;
+            color: #4b5563;
+            padding: 16px;
+        }
+        footer {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mini Vulnerability Assessment Tool</h1>
+            <p class="subtitle">Network Security Assessment Report (Defensive Rule-Based Analysis)</p>
+        </header>
+
+        <section class="meta-grid">
+            <div class="meta-item">
+                <span>Target IP</span>
+                <strong>127.0.0.1</strong>
+            </div>
+            <div class="meta-item">
+                <span>Scan Date &amp; Time</span>
+                <strong>2026-12-03 15:30:00 UTC</strong>
+            </div>
+            <div class="meta-item">
+                <span>Scan Status</span>
+                <strong>Completed</strong>
+            </div>
+            <div class="meta-item">
+                <span>Total Open Ports</span>
+                <strong>5</strong>
+            </div>
+        </section>
+
+        <h2>Risk Summary</h2>
+        <section class="summary-grid">
+            <div class="card" style="background-color: #1f2937;">
+                <span class="count">5</span>
+                <span class="label">Total Open Ports</span>
+            </div>
+            <div class="card" style="background-color: #8B0000;">
+                <span class="count">0</span>
+                <span class="label">Critical</span>
+            </div>
+            <div class="card" style="background-color: #D32F2F;">
+                <span class="count">1</span>
+                <span class="label">High Risk</span>
+            </div>
+            <div class="card" style="background-color: #EF6C00;">
+                <span class="count">2</span>
+                <span class="label">Medium Risk</span>
+            </div>
+            <div class="card" style="background-color: #2E7D32;">
+                <span class="count">1</span>
+                <span class="label">Low Risk</span>
+            </div>
+            <div class="card" style="background-color: #616161;">
+                <span class="count">1</span>
+                <span class="label">Informational</span>
+            </div>
+        </section>
+
+        <h2>Detailed Findings</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Port</th>
+                    <th>Protocol</th>
+                    <th>Service</th>
+                    <th>Version</th>
+                    <th>Risk Level</th>
+                    <th>Assessment Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>21</td>
+                    <td>tcp</td>
+                    <td>FTP</td>
+                    <td>vsftpd 3.0.5</td>
+                    <td><span class="badge" style="background-color: #D32F2F;">High</span></td>
+                    <td>Traditional FTP may transmit credentials without encryption.</td>
+                </tr>
+                
+
+                <tr>
+                    <td>80</td>
+                    <td>tcp</td>
+                    <td>HTTP</td>
+                    <td>Apache httpd 2.4.58</td>
+                    <td><span class="badge" style="background-color: #EF6C00;">Medium</span></td>
+                    <td>HTTP does not encrypt transmitted information.</td>
+                </tr>
+                
+
+                <tr>
+                    <td>3306</td>
+                    <td>tcp</td>
+                    <td>MySQL</td>
+                    <td>MySQL 8.0.39</td>
+                    <td><span class="badge" style="background-color: #EF6C00;">Medium</span></td>
+                    <td>Database services should not normally be publicly accessible.</td>
+                </tr>
+                
+
+                <tr>
+                    <td>22</td>
+                    <td>tcp</td>
+                    <td>SSH</td>
+                    <td>OpenSSH 9.6p1 Ubuntu 3ubuntu13</td>
+                    <td><span class="badge" style="background-color: #2E7D32;">Low</span></td>
+                    <td>Encrypted remote access, but configuration still requires review.</td>
+                </tr>
+                
+
+                <tr>
+                    <td>8080</td>
+                    <td>tcp</td>
+                    <td>http-proxy</td>
+                    <td>Unknown</td>
+                    <td><span class="badge" style="background-color: #616161;">Informational</span></td>
+                    <td>Open port 8080/tcp (http-proxy) was detected. An open port alone is not proof of a vulnerability, but unnecessary services should be reviewed.</td>
+                </tr>
+                
+            </tbody>
+        </table>
+
+        <h2>Security Recommendations</h2>
+        <section>
+            
+                <div class="rec-card" style="border-left-color: #D32F2F;">
+                    <div class="rec-header">
+                        <strong>Port 21/tcp &mdash; FTP</strong>
+                        <span class="badge" style="background-color: #D32F2F;">High</span>
+                    </div>
+                    <p><strong>Version:</strong> vsftpd 3.0.5</p>
+                    <p><strong>Reason:</strong> Traditional FTP may transmit credentials without encryption.</p>
+                    <p><strong>Recommendation:</strong> Replace FTP with SFTP or FTPS and restrict unnecessary network access.</p>
+                </div>
+                
+
+                <div class="rec-card" style="border-left-color: #EF6C00;">
+                    <div class="rec-header">
+                        <strong>Port 80/tcp &mdash; HTTP</strong>
+                        <span class="badge" style="background-color: #EF6C00;">Medium</span>
+                    </div>
+                    <p><strong>Version:</strong> Apache httpd 2.4.58</p>
+                    <p><strong>Reason:</strong> HTTP does not encrypt transmitted information.</p>
+                    <p><strong>Recommendation:</strong> Redirect HTTP traffic to HTTPS with a valid TLS certificate and HSTS enabled.</p>
+                </div>
+                
+
+                <div class="rec-card" style="border-left-color: #EF6C00;">
+                    <div class="rec-header">
+                        <strong>Port 3306/tcp &mdash; MySQL</strong>
+                        <span class="badge" style="background-color: #EF6C00;">Medium</span>
+                    </div>
+                    <p><strong>Version:</strong> MySQL 8.0.39</p>
+                    <p><strong>Reason:</strong> Database services should not normally be publicly accessible.</p>
+                    <p><strong>Recommendation:</strong> Bind MySQL to localhost or an internal subnet and restrict access with firewall rules.</p>
+                </div>
+                
+
+                <div class="rec-card" style="border-left-color: #2E7D32;">
+                    <div class="rec-header">
+                        <strong>Port 22/tcp &mdash; SSH</strong>
+                        <span class="badge" style="background-color: #2E7D32;">Low</span>
+                    </div>
+                    <p><strong>Version:</strong> OpenSSH 9.6p1 Ubuntu 3ubuntu13</p>
+                    <p><strong>Reason:</strong> Encrypted remote access, but configuration still requires review.</p>
+                    <p><strong>Recommendation:</strong> Disable root login, prefer SSH key authentication over passwords, and keep OpenSSH updated.</p>
+                </div>
+                
+
+                <div class="rec-card" style="border-left-color: #616161;">
+                    <div class="rec-header">
+                        <strong>Port 8080/tcp &mdash; http-proxy</strong>
+                        <span class="badge" style="background-color: #616161;">Informational</span>
+                    </div>
+                    <p><strong>Version:</strong> Unknown</p>
+                    <p><strong>Reason:</strong> Open port 8080/tcp (http-proxy) was detected. An open port alone is not proof of a vulnerability, but unnecessary services should be reviewed.</p>
+                    <p><strong>Recommendation:</strong> Verify whether this service is required. If unused, disable it or restrict access with a firewall.</p>
+                </div>
+                
+        </section>
+
+        <footer>
+            Note: This report provides a basic rule-based defensive security assessment based on open ports and detected service banners. It is not a substitute for a comprehensive vulnerability audit or penetration test.
+        </footer>
+    </div>
+</body>
+</html>
