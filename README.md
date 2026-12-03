@@ -340,3 +340,6 @@ This software is developed strictly for **educational and defensive security ass
 - This tool does not perform exploitation, brute-force attacks, or password cracking.
 - Because it relies on basic port and service-banner rules, a clean result does **not** guarantee a host is free of vulnerabilities.
 
+## 18. Demo 
+
+https://github.com/user-attachments/assets/70c7fc20-589b-46bb-9cb6-63f56ecc542e
