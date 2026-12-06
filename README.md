@@ -340,6 +340,22 @@ This software is developed strictly for **educational and defensive security ass
 - This tool does not perform exploitation, brute-force attacks, or password cracking.
 - Because it relies on basic port and service-banner rules, a clean result does **not** guarantee a host is free of vulnerabilities.
 
-## 18. Demo 
+## 18. Demo
+
+### Desktop Application
+
+![Desktop scan results showing Telnet and HTTP findings](assets/d64e9900-f376-49a5-bdc8-a7e98d94b53d.jpeg)
+
+![Desktop scan results showing SSH and mail services](assets/df7edda2-5290-4ec6-991c-c532cd7d4934.jpeg)
+
+### HTML Report
+
+![HTML report with risk summary and detailed findings](assets/fadd2443-8b2d-4c34-bc14-ae94e97dfb49.jpeg)
+
+### JSON Report
+
+![Example JSON assessment report](assets/11dd5433-2b49-4037-b77a-8c26515274c3.jpeg)
+
+### Demo Video
 
 https://github.com/user-attachments/assets/70c7fc20-589b-46bb-9cb6-63f56ecc542e
